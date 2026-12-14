@@ -1,0 +1,14 @@
+{
+  "name": "cadastro-fundacoes-de-apoio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cadastro e consulta de fundações de apoio com Node.js e SQLite.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  }
+}

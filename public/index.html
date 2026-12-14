@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cadastro de fundações de apoio</title>
+    <link rel="stylesheet" href="/estilos.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="cabecalho">
+      <div class="largura marca">
+        <span class="simbolo" aria-hidden="true"><span></span></span>
+        <span>Fundações de Apoio</span>
+      </div>
+    </header>
+
+    <main class="largura">
+      <div class="introducao">
+        <h1>Cadastro de fundações</h1>
+        <p>Cadastre fundações de apoio e consulte seus registros pelo CNPJ.</p>
+      </div>
+
+      <noscript>
+        <p class="mensagem" data-tipo="erro">Ative o JavaScript para usar o cadastro e a consulta.</p>
+      </noscript>
+
+      <div class="paineis">
+        <section class="painel" aria-labelledby="titulo-formulario">
+          <h2 id="titulo-formulario">Nova fundação</h2>
+          <p class="dica" id="dica-formulario">Todos os campos são obrigatórios.</p>
+
+          <form id="formulario" method="post" aria-describedby="dica-formulario">
+            <div class="campos">
+              <div class="campo campo-inteiro">
+                <label for="nome">Nome da fundação</label>
+                <input id="nome" name="nome" autocomplete="organization" maxlength="150" required>
+              </div>
+              <div class="campo">
+                <label for="cnpj">CNPJ</label>
+                <input id="cnpj" name="cnpj" autocomplete="off" autocapitalize="characters" spellcheck="false"
+                       placeholder="00.000.000/0000-00" maxlength="24" required>
+              </div>
+              <div class="campo">
+                <label for="telefone">Telefone</label>
+                <input id="telefone" name="telefone" type="tel" autocomplete="tel" maxlength="30"
+                       placeholder="(00) 00000-0000" required>
+              </div>
+              <div class="campo campo-inteiro">
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="254"
+                       placeholder="contato@fundacao.org.br" required>
+              </div>
+              <div class="campo campo-inteiro">
+                <label for="instituicao">Instituição apoiada</label>
+                <input id="instituicao" name="instituicao" maxlength="150" required>
+              </div>
+            </div>
+
+            <div class="acoes acoes-formulario">
+              <button type="submit" class="botao botao-primario" id="salvar">Cadastrar fundação</button>
+              <button type="button" class="botao botao-secundario" id="cancelar-edicao" hidden>Cancelar</button>
+            </div>
+            <p class="mensagem" id="mensagem-formulario" role="status"></p>
+          </form>
+        </section>
+
+        <section class="painel" aria-labelledby="titulo-consulta">
+          <h2 id="titulo-consulta">Consultar por CNPJ</h2>
+          <p class="dica" id="dica-consulta">Digite o CNPJ com ou sem pontuação.</p>
+
+          <form id="consulta" class="consulta">
+            <div class="campo">
+              <label for="cnpj-consulta">CNPJ da fundação</label>
+              <input id="cnpj-consulta" name="cnpj" autocomplete="off" autocapitalize="characters" spellcheck="false"
+                     placeholder="00.000.000/0000-00" maxlength="24" aria-describedby="dica-consulta" required>
+            </div>
+            <button type="submit" class="botao botao-secundario" id="buscar">Buscar</button>
+          </form>
+          <p class="mensagem" id="mensagem-consulta" role="status"></p>
+
+          <div class="resultado" id="resultado" hidden>
+            <h3 id="resultado-nome" tabindex="-1"></h3>
+            <dl class="dados-fundacao">
+              <div><dt>CNPJ</dt><dd id="resultado-cnpj"></dd></div>
+              <div><dt>Instituição apoiada</dt><dd id="resultado-instituicao"></dd></div>
+              <div><dt>E-mail</dt><dd id="resultado-email"></dd></div>
+              <div><dt>Telefone</dt><dd id="resultado-telefone"></dd></div>
+            </dl>
+            <div class="acoes">
+              <button type="button" class="botao botao-secundario" id="alterar">Alterar</button>
+              <button type="button" class="botao botao-perigo" id="excluir">Excluir</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <dialog id="confirmacao" aria-labelledby="titulo-confirmacao" aria-describedby="texto-confirmacao">
+      <h2 id="titulo-confirmacao">Excluir fundação?</h2>
+      <p id="texto-confirmacao"></p>
+      <form method="dialog" class="acoes">
+        <button class="botao botao-secundario" value="cancelar" autofocus>Cancelar</button>
+        <button class="botao botao-perigo-solido" value="excluir">Excluir fundação</button>
+      </form>
+    </dialog>
+  </body>
+</html>
